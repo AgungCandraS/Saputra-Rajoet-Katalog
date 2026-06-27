@@ -1,0 +1,90 @@
+<x-guest-layout>
+    <div class="mx-auto max-w-5xl overflow-hidden rounded-[3rem] bg-card shadow-[0_30px_100px_rgba(40,30,25,0.05)] lg:grid lg:grid-cols-[1.1fr_0.9fr] border border-border">
+        <!-- Left Side: Visual Branding -->
+        <div class="relative hidden overflow-hidden bg-stone-900 lg:block">
+            <img src="{{ asset('images/about-hero.jpg') }}" alt="Saputra Rajoet" class="absolute inset-0 h-full w-full object-cover opacity-30" />
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-stone-950/40 to-stone-950/80"></div>
+
+            <div class="relative z-10 flex h-full flex-col justify-between p-12">
+                <div class="flex items-center gap-4">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-card p-2 shadow-xl border border-white/5">
+                        <img src="{{ asset('images/logo.png') }}" alt="SR" class="h-full w-full object-contain" />
+                    </div>
+                    <div>
+                        <div class="font-display text-2xl tracking-wider text-primary-foreground">SAPUTRA RAJOET</div>
+                        <div class="text-[9px] font-bold uppercase tracking-[0.4em] text-primary mt-1">Knitwear</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h1 class="font-display text-[5.5rem] font-medium uppercase leading-[0.85] tracking-tighter text-primary">
+                        Reset<br>Your<br>Password
+                    </h1>
+                    <div class="mt-10 h-[1px] w-16 bg-primary"></div>
+                    <div class="mt-12 space-y-4 text-stone-400">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] leading-relaxed">Masukkan email Anda untuk mendapat</p>
+                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] leading-relaxed text-primary">tautan reset password.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Form -->
+        <div class="flex flex-col justify-center bg-card px-8 py-16 sm:px-12 lg:px-20">
+            <div class="mx-auto w-full max-w-sm">
+                <!-- Mobile Logo -->
+                <div class="mb-12 text-center lg:hidden">
+                    <div class="inline-flex items-center gap-4">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-card p-1 shadow-md border border-border">
+                            <img src="{{ asset('images/logo.png') }}" alt="SR" class="h-full w-full object-contain" />
+                        </div>
+                        <div class="text-left">
+                            <div class="font-display text-xl tracking-wider text-foreground uppercase leading-none">Saputra Rajoet</div>
+                            <div class="text-[8px] font-bold uppercase tracking-[0.4em] text-primary mt-1">Knitwear</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h2 class="font-display text-5xl font-medium uppercase tracking-tight text-foreground leading-[0.9]">Lupa Password</h2>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground opacity-60">Masukkan email untuk menerima link reset.</p>
+                </div>
+
+                <x-auth-session-status class="mt-6" :status="session('status')" />
+
+                @if($errors->any())
+                    <div class="mt-4 rounded-2xl border border-rose-100 bg-rose-50 px-5 py-3 text-sm text-rose-700">
+                        {{ $errors->first() }}
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('password.email') }}" class="mt-12 space-y-8">
+                    @csrf
+
+                    <div class="space-y-3">
+                        <label for="email" class="block text-[10px] font-extrabold uppercase tracking-[0.2em] text-muted-foreground/60">Email Address</label>
+                        <div class="relative group">
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-6 pointer-events-none text-muted-foreground/30 transition-colors group-focus-within:text-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            </div>
+                            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                                   class="block w-full rounded-2xl border-border bg-background/50 py-5 pl-14 pr-6 text-sm tracking-wide text-foreground transition-all focus:border-primary focus:ring-8 focus:ring-primary/5 placeholder:text-muted-foreground/20"
+                                   placeholder="Email terdaftar Anda" />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="relative flex w-full items-center justify-center gap-3 rounded-full bg-primary py-4 text-sm font-bold uppercase tracking-[0.25em] text-primary-foreground transition-all hover:bg-primary/90 active:scale-[0.98] shadow-lg shadow-primary/20">
+                        Kirim Link Reset
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+
+                    <div class="text-center">
+                        <a href="{{ route('admin.login') }}" class="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors">
+                            ← Kembali ke Login
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</x-guest-layout>
